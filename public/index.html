@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WearAgain — the wardrobe agent that revives your least-worn clothes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar">
+  <span class="brand">WearAgain</span>
+  <span id="mode" class="mode">…</span>
+</div>
+
+<header class="hero">
+  <p class="kicker">For one-season, tropical closets</p>
+  <h1>Your next outfit is<br>already in your closet.</h1>
+  <p class="tagline">WearAgain plans a week of outfits from what you own, revives the clothes you
+  paid for but never wear, and scores every new buy by the outfits it <em>unlocks</em> — then shows
+  it on you with Clothsy AI try-on before you spend a cent.</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-number" id="stat-pct">–</span>
+      <span class="hero-label">of this closet's value has been worn <strong>3 times or less</strong></span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-number" id="stat-value">–</span>
+      <span class="hero-label">sitting unworn — the Rescue List below is the plan to fix that</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-number" id="stat-cpw">–</span>
+      <span class="hero-label">average cost-per-wear today. Every rescued wear pushes it down</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="closet-section">
+    <div class="section-head">
+      <h2>1 · Your closet</h2>
+      <p>Tap <em>Wore it today</em> when you wear a piece — its cost-per-wear drops on the spot.</p>
+    </div>
+    <div id="closet" class="grid"></div>
+
+    <h3 class="subhead">Rescue List — paid for, barely worn</h3>
+    <p class="section-note">Ranked by cost-per-wear: the most expensive neglect first. The planner reaches for these before anything else.</p>
+    <div id="rescue" class="rescue-list"></div>
+
+    <details class="add-box">
+      <summary>+ Add a garment</summary>
+      <form id="add-form">
+        <label>Name <input id="add-name" required placeholder="e.g. Mustard camp shirt" size="26"></label>
+        <label>Type
+          <select id="add-category"><option value="top">Top</option><option value="bottom">Bottom</option><option value="layer">Layer</option></select>
+        </label>
+        <label>Colour
+          <select id="add-color">
+            <option>white</option><option>black</option><option>navy</option><option>beige</option>
+            <option>cream</option><option>grey</option><option>khaki</option><option>denim</option>
+            <option>red</option><option>green</option><option>sage</option><option>olive</option>
+            <option>blue</option><option>orange</option><option>purple</option><option>yellow</option>
+            <option>pink</option><option>teal</option><option>brown</option>
+          </select>
+        </label>
+        <label>Price $ <input id="add-price" type="number" min="0" step="1" value="40" size="5"></label>
+        <label>Warmth
+          <select id="add-warmth"><option value="1">Light (hot days)</option><option value="2" selected>Medium</option><option value="3">Heavy (cold)</option></select>
+        </label>
+        <label>Dressiness
+          <select id="add-formality"><option value="0">Sport</option><option value="1" selected>Casual</option><option value="2">Work / smart</option><option value="3">Formal</option></select>
+        </label>
+        <label>Times worn <input id="add-worn" type="number" min="0" step="1" value="0" size="4"></label>
+        <button type="submit">Add to closet</button>
+        <p class="fineprint">New pieces get an illustrated placeholder in your colour — never a stock photo of a stranger. Add a real photo later and it goes to Clothsy only with your consent.</p>
+        <p id="add-status" class="status"></p>
+      </form>
+    </details>
+  </section>
+
+  <section id="plan-section">
+    <div class="section-head">
+      <h2>2 · Plan my week</h2>
+      <p>Occasion, tropical heat and rain per day. The agent matches warmth to temperature, fits
+      dressiness to the occasion, never repeats a garment — and rescues your least-worn pieces first.</p>
+    </div>
+    <div class="plan-controls">
+      <label>Style vibe
+        <select id="style">
+          <option value="">Any (rescue-first)</option>
+          <option value="minimal">Minimal — neutrals</option>
+          <option value="classic">Classic — navy &amp; basics</option>
+          <option value="bold">Bold — colour forward</option>
+        </select>
+      </label>
+      <button id="plan-btn" class="primary">Generate my week</button>
+    </div>
+    <div id="days" class="days"></div>
+    <div id="impact" class="impact" hidden></div>
+    <div id="plan" class="grid plan-grid"></div>
+  </section>
+
+  <section id="unlock-section">
+    <div class="section-head">
+      <h2>3 · Thinking of buying something?</h2>
+      <p>Describe the piece first. The Unlock Score counts how many <strong>new</strong> outfits it
+      creates with the closet you already own. Sometimes the smartest buy is nothing.</p>
+    </div>
+    <form id="unlock-form" class="inline-form">
+      <label>Type
+        <select id="cand-category"><option value="top">Top</option><option value="bottom">Bottom</option><option value="layer">Layer</option></select>
+      </label>
+      <label>Colour
+        <select id="cand-color">
+          <option>red</option><option>white</option><option>black</option><option>navy</option>
+          <option>beige</option><option>cream</option><option>grey</option><option>khaki</option>
+          <option>denim</option><option>green</option><option>sage</option><option>olive</option>
+          <option>blue</option><option>orange</option><option>purple</option><option>yellow</option>
+          <option>pink</option><option>teal</option><option>brown</option>
+        </select>
+      </label>
+      <label>Warmth
+        <select id="cand-warmth"><option value="1">Light</option><option value="2" selected>Medium</option><option value="3">Heavy</option></select>
+      </label>
+      <label>Price $ <input id="cand-price" type="number" min="0" step="1" value="50" size="5"></label>
+      <button type="submit" class="primary">Score it</button>
+    </form>
+    <div id="unlock-result"></div>
+  </section>
+
+  <section id="tryon-section">
+    <div class="section-head">
+      <h2>4 · See it on you — Clothsy AI try-on</h2>
+      <p>Pick a piece from your closet (or paste a garment image URL), add your photo, tick consent, and see it before you buy or rescue it.</p>
+    </div>
+    <form id="tryon-form">
+      <label>Garment from my closet
+        <select id="tryon-garment"><option value="">— paste a URL instead —</option></select>
+      </label>
+      <label>Garment image URL <input id="garment-url" size="42" placeholder="https://…/garment.jpg"></label>
+      <label>…or upload a garment photo (JPEG/PNG, ≤4 MB) <input id="garment-file" type="file" accept="image/jpeg,image/png"></label>
+      <label>Garment name <input id="garment-title" size="24" placeholder="Cropped denim jacket"></label>
+      <label>Your photo URL (public HTTPS) <input id="person-url" size="42" placeholder="https://…/me.jpg"></label>
+      <label>…or upload your photo (JPEG/PNG, ≤4 MB) <input id="person-file" type="file" accept="image/jpeg,image/png"></label>
+      <label class="consent"><input type="checkbox" id="consent"> I am an adult and I consent to my photo being processed for this try-on.</label>
+      <button type="submit" class="primary">Run try-on</button>
+    </form>
+    <p id="tryon-status" class="status"></p>
+    <img id="tryon-result" alt="Try-on result" hidden>
+    <p class="ai-label">Try-on results are AI-generated and labelled as such, in the app and on the image. Photos are only ever processed after the consent box is ticked — the server refuses the request otherwise.</p>
+  </section>
+</main>
+
+<footer><p>WearAgain — HackTheFashion Global'26 · Styling &amp; Wardrobe track · Built on the Clothsy AI try-on API.</p></footer>
+<script src="app.js"></script>
+</body>
+</html>
