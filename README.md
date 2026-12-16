@@ -36,7 +36,7 @@ $19.29. One generated week drops that to $14.57 with zero new purchases.
 
 ```bash
 npm start          # http://localhost:4173  (Node 18+, zero dependencies)
-npm test           # 25 unit tests: planner, closet store, Clothsy consent gate
+npm test           # 28 unit tests: planner, closet store, Clothsy consent gate + image upload
 ```
 
 ## Demo mode vs live mode
@@ -82,7 +82,11 @@ live try-ons run from the Node server with `CLOTHSY_API_KEY` set.
 - `lib/store.js` — closet persistence: user-added garments + wear logs on top of the seed
 - `lib/colors.js` — colour-name → hex map for placeholders and the demo try-on
 - `server.js` — zero-dependency HTTP server and JSON API (`/api/closet`, `/api/wear`,
-  `/api/plan`, `/api/unlock`, `/api/tryon`, `/api/placeholder/:color/:category`)
-- `public/` — single-page UI
+  `/api/plan`, `/api/unlock`, `/api/images`, `/api/tryon`, `/api/placeholder/:color/:category`)
+- `public/` — single-page UI (photo upload inputs for person + garment, consent first)
 - `data/closet.json` — sample tropical one-season closet (seed; user state is separate)
-- `test/` — node:test suite
+- `assets/batik-shirt-indigo.jpg` — sample closet garment photo for live try-ons
+- `tools/live-tryon.js` — one-command live try-on with measured latency (uploads both
+  photos via `POST /images`, then runs and downloads the result)
+- `build-static.js` + `docs/` — static demo build served by GitHub Pages
+- `test/` — node:test suite (28 tests)
