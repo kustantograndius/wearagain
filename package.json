@@ -1,0 +1,1 @@
+{"description":"WearAgain — the wardrobe agent that revives your least-worn clothes and scores every new buy by the outfits it unlocks. HackTheFashion Global'26, Styling & Wardrobe track.","engines":{"node":">=18"},"name":"wearagain","private":true,"scripts":{"start":"node server.js","test":"node --test test/*.test.js"},"type":"commonjs","version":"0.1.0"}
